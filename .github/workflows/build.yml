@@ -1,0 +1,24 @@
+name: Build NDK Library
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - uses: nttpc/setup-ndk@v1
+        with:
+          ndk-version: r25c
+      
+      - name: Build
+        run: |
+          cd jni
+          ndk-build APP_ABI=arm64-v8a APP_OPTIM=release -j8
+      
+      - name: Upload artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: libmain.so
+          path: jni/libs/arm64-v8a/libmain.so
